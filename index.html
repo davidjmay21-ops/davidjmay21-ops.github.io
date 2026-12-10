@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>David May — Portfolio</title>
+  <meta name="description" content="Portfolio of David May, computing student at Andrews University with an interest in data analytics.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232f6fde%22/><text x=%2250%22 y=%2268%22 font-size=%2248%22 font-family=%22system-ui%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22>DM</text></svg>">
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    const t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <a href="#top" class="logo">DM<span>.</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <button id="theme-toggle" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow">Hi, I'm</p>
+      <h1>David May</h1>
+      <p class="tagline">Computing student at Andrews University, turning data into clear answers.</p>
+      <div class="cta">
+        <a href="#projects" class="btn primary">See my work</a>
+        <a href="#contact" class="btn">Get in touch</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About</h2>
+      <div class="about-grid">
+        <div>
+          <p>I'm a Computing student at Andrews University, graduating in May 2027. I'm especially interested in data analytics: cleaning messy data, finding the patterns in it, and presenting what it means in a way people can act on.</p>
+          <p>My coursework has also given me a solid technical foundation in Linux, Git and building systems that run reliably, which helps when working with real-world data pipelines.</p>
+        </div>
+        <ul class="facts">
+          <li><span>Studying</span>Computing, Andrews University</li>
+          <li><span>Graduating</span>May 2027</li>
+          <li><span>Interests</span>Data analytics</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div id="filters" class="filters" role="tablist"></div>
+      <div id="project-grid" class="grid"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div><h3>Data analysis</h3><p>Python · Excel</p></div>
+        <div><h3>Visualization</h3><p>Power BI · Tableau</p></div>
+        <div><h3>Tools</h3><p>Git · Linux · Bash</p></div>
+        <div><h3>Also familiar with</h3><p>Docker · Ansible · Cloud VMs</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Want to work together or just say hi? Reach out.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:davidjmay21@gmail.com">davidjmay21@gmail.com</a>
+        <a class="btn" href="https://github.com/davidjmay21-ops" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> David May</footer>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
