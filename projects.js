@@ -10,7 +10,7 @@ const PROJECTS = [
     tags: ["Power BI", "Data Cleaning", "Visualization"],
     image: "images/veloriver-dashboard.png",
     page: "veloriver.html",
-    repo: "",
+    repo: "https://github.com/davidjmay21-ops/veloriver-dashboard",
     demo: "",
   },
   // PLACEHOLDERS: replace these with real projects before publishing.
