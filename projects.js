@@ -1,4 +1,4 @@
-// ✏️  Edit this list to change the projects on your site.
+// Edit this list to change the projects on your site.
 // Each project: title, description, tags (used for the filter buttons),
 // and optional links: page (a case-study page on this site), repo, demo,
 // plus image (path like "images/foo.png").
