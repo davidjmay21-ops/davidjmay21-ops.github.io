@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predicting Used Car Prices — David May</title>
+  <meta name="description" content="Case study: a team machine learning project predicting used car prices with a random forest and a neural network.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232f6fde%22/><text x=%2250%22 y=%2268%22 font-size=%2248%22 font-family=%22system-ui%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22>DM</text></svg>">
+  <script>
+    const t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <a href="index.html" class="logo">DM<span>.</span></a>
+    <nav>
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+      <button id="theme-toggle" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </header>
+
+  <main class="case">
+    <a href="index.html#projects" class="back">← All projects</a>
+
+    <section class="case-hero">
+      <p class="eyebrow">Case study · Machine learning · Team project</p>
+      <h1>Predicting Used Car Prices</h1>
+      <p class="tagline">A regression model that estimates a used car's listing price from its brand, age, mileage, engine and accident history. We compared a random forest with a neural network.</p>
+      <dl class="meta">
+        <div><dt>My role</dt><dd>Random forest model: training, tuning and feature analysis</dd></div>
+        <div><dt>Team</dt><dd>Adonis Ernest, Pablo Cisneros, David May</dd></div>
+        <div><dt>Tools</dt><dd>Python · pandas · scikit-learn · Keras</dd></div>
+        <div><dt>Context</dt><dd>CPTR 435 Machine Learning final project, Fall 2026</dd></div>
+      </dl>
+    </section>
+
+    <figure class="shot">
+      <img src="images/car-prices-predicted-vs-actual.png" alt="Two scatter plots for the test set: predicted versus actual price on log axes, closely following the diagonal, and relative error versus predicted price, centered on zero.">
+      <figcaption>Random forest predictions on the 602 held-out test cars. Points on the dashed line are perfect predictions.</figcaption>
+    </figure>
+
+    <div class="stats">
+      <div><strong>$8,564</strong><span>average error on validation cars (random forest)</span></div>
+      <div><strong>3×</strong><span>more accurate than guessing the median price ($25,620)</span></div>
+      <div><strong>8.5%</strong><span>error reduction from my tuning experiments</span></div>
+      <div><strong>4,009</strong><span>real car listings from Kaggle</span></div>
+    </div>
+
+    <section>
+      <h2>The problem</h2>
+      <p>Used-car prices depend on many interacting factors: cars lose value with age and mileage, some brands command a premium, and an accident report cuts the price. A good estimate helps buyers spot a fair listing and helps sellers set an asking price.</p>
+      <p>We used a public dataset of 4,009 listings with 11 features, ranging from a $2,000 commuter car to a $1.6M supercar. Because prices are so skewed, the models predict <strong>log(price)</strong>, and we report errors in dollars using <strong>mean absolute error (MAE)</strong>: “on average, the prediction is off by $X.”</p>
+    </section>
+
+    <section>
+      <h2>My part: the random forest</h2>
+      <p>I built the team's baseline model, a random forest. Trees pick up interactions such as brand × age or mileage × horsepower on their own, and they don't assume depreciation is a straight line.</p>
+      <p>The first forest scored a <strong>$4,482</strong> error on training cars but <strong>$9,359</strong> on validation cars. That gap meant it was partly memorizing the training data, so I ran two experiments, changing one setting at a time and scoring only on the validation set:</p>
+      <div class="findings">
+        <article>
+          <h3>Experiment 1: bigger leaves</h3>
+          <p>I expected larger leaves (<code>min_samples_leaf</code>) to smooth out noisy prices. <strong>It didn't work</strong>: validation error rose at every larger value. The gap shrank only because the model got worse on both sets, which is underfitting. Larger leaves pulled rare expensive cars toward ordinary prices.</p>
+        </article>
+        <article>
+          <h3>Experiment 2: fewer features per split</h3>
+          <p>Letting each split consider only the square root of the features (<code>max_features="sqrt"</code>) makes the trees more varied, so their average is more stable. <strong>This worked</strong>: validation error dropped from $9,359 to <strong>$8,564</strong>, 8.5% lower.</p>
+        </article>
+      </div>
+      <figure class="shot">
+        <img src="images/car-prices-leaf-tuning.png" alt="Line chart: as min_samples_leaf rises from 1 to 20, training MAE climbs from about $4,500 to $12,700 and validation MAE climbs from about $9,400 to $12,300.">
+        <figcaption>Experiment 1: larger leaves raised the validation error at every step, so I kept the default.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/car-prices-feature-importance.png" alt="Bar chart of the top 15 feature importances: mileage, car age and horsepower lead, followed by miles per year, engine liters and cylinders.">
+        <figcaption>What the forest relies on: mileage, car age and horsepower account for 61% of the total importance.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>The team pipeline</h2>
+      <ul class="bullets">
+        <li><strong>Data preparation (Adonis):</strong> a 70/15/15 train/validation/test split stratified by mileage, and a custom scikit-learn transformer that extracts horsepower, engine size and cylinders from free-text engine descriptions. It also collapses 60+ transmission spellings into three types and fills in missing values with “was missing” flags. Everything is fit on the training data only, to avoid leakage.</li>
+        <li><strong>Random forest (me):</strong> the baseline model, two tuning experiments and the feature-importance analysis described above.</li>
+        <li><strong>Neural network (Pablo):</strong> a Keras network with two hidden layers. Adding 20% dropout lowered its validation error from $9,487 to $9,294.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <p>We chose the final model by validation error, before opening the test set, and then scored each model on the test set once.</p>
+      <table class="data">
+        <thead><tr><th>Model</th><th>Validation MAE</th><th>Test MAE</th><th>Test RMSE</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Random forest</strong> (selected)</td><td>$8,564</td><td>$11,968</td><td>$67,667</td></tr>
+          <tr><td>Neural network, 20% dropout</td><td>$9,294</td><td>$11,687</td><td>$61,419</td></tr>
+          <tr><td>Reference: always guess the median</td><td>$25,620</td><td>$27,881</td><td>$81,979</td></tr>
+        </tbody>
+      </table>
+      <p>The two models finished within about $280 of each other on the test set. We kept the random forest because it won on validation, and it's also simpler, faster to train and gives the same predictions every run.</p>
+    </section>
+
+    <section>
+      <h2>Where the model struggles</h2>
+      <ul class="bullets">
+        <li><strong>Exotic cars dominate the error.</strong> Ten high-end cars, 1.7% of the test set, caused 42% of the total dollar error, and all ten were underpredicted. The worst was a 2005 Porsche Carrera GT listed at $1,599,000 and predicted at about $103,000. Removing that one car lowers the test error from $11,968 to about $9,500.</li>
+        <li><strong>For everyday cars it's dependable.</strong> Below $49,000 the test error averaged $4,084, and typical errors in the middle price ranges are 12–13% of the price.</li>
+        <li><strong>Next step:</strong> add a “model family” feature (911, Camry…). We dropped the raw model name because it has about 1,900 values, but the biggest misses were special models whose brand alone didn't explain the price.</li>
+      </ul>
+    </section>
+
+    <section class="case-end">
+      <p>Code, notebooks and data are in the team's GitHub repository.</p>
+      <div class="cta">
+        <a href="https://github.com/AdonisErnest/Machine_Learning_Final_Project" class="btn primary" target="_blank" rel="noopener">View the code on GitHub</a>
+        <a href="index.html#projects" class="btn">← Back to projects</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> David May</footer>
+
+  <script>
+    document.getElementById('theme-toggle').onclick = () => {
+      const root = document.documentElement;
+      const dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      localStorage.setItem('theme', root.dataset.theme);
+    };
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

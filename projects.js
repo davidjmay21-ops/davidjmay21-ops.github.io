@@ -13,15 +13,17 @@ const PROJECTS = [
     repo: "https://github.com/davidjmay21-ops/veloriver-dashboard",
     demo: "",
   },
-  // PLACEHOLDERS: replace these with real projects before publishing.
-  {
-    title: "Project coming soon",
+    {
+    title: "Predicting Used Car Prices",
     description:
-      "Placeholder: a data analysis project. Describe the question you asked, the data you used, and what you found.",
-    tags: ["Python"],
-    repo: "",
+      "Team machine learning project that predicts a used car's price from 4,009 listings. I built and tuned the random forest model, which cut the average error to $8,564, about a third of a median-price guess.",
+    tags: ["Python", "Machine Learning", "Team Project"],
+    image: "images/car-prices-predicted-vs-actual.png",
+    page: "car-prices.html",
+    repo: "https://github.com/AdonisErnest/Machine_Learning_Final_Project",
     demo: "",
   },
+  // PLACEHOLDER: replace with a real project before publishing.
   {
     title: "Project coming soon",
     description:
