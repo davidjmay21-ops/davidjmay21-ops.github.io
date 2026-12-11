@@ -141,3 +141,19 @@ code { font-size: .9em; background: var(--accent-soft); padding: .1rem .35rem; b
   .funnel { grid-template-columns: repeat(2, 1fr); }
   .funnel .final { grid-column: span 2; }
 }
+
+/* Experience timeline */
+.timeline { display: flex; flex-direction: column; gap: 1.25rem; }
+.timeline article {
+  display: grid; grid-template-columns: 170px 1fr; gap: 1.5rem; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem;
+}
+.timeline .when { color: var(--accent); font-weight: 600; font-size: .9rem; padding-top: .15rem; }
+.timeline h3 { font-size: 1.1rem; }
+.timeline .org { color: var(--muted); font-size: .95rem; margin-top: .1rem; }
+.timeline ul { padding-left: 1.1rem; margin-top: .7rem; display: flex; flex-direction: column; gap: .3rem; }
+.timeline .courses { margin-top: .7rem; font-size: .92rem; }
+.subhead { font-size: 1.3rem; margin: 3rem 0 1.25rem; }
+@media (max-width: 640px) {
+  .timeline article { grid-template-columns: 1fr; gap: .4rem; }
+}
