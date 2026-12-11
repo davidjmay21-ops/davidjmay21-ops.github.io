@@ -15,14 +15,22 @@ function renderProjects(tag) {
     if (p.image) {
       const img = el('img');
       img.src = p.image;
-      img.alt = p.title;
-      card.append(img);
+      img.alt = p.title + ' screenshot';
+      if (p.page) {
+        const a = el('a');
+        a.href = p.page;
+        a.append(img);
+        card.append(a);
+      } else {
+        card.append(img);
+      }
     }
     card.append(el('h3', null, p.title), el('p', null, p.description));
     const tags = el('div', 'tags');
     p.tags.forEach(t => tags.append(el('span', 'tag', t)));
     card.append(tags);
     const links = el('div', 'links');
+    if (p.page) { const a = el('a', null, 'Read the case study →'); a.href = p.page; links.append(a); }
     if (p.repo) { const a = el('a', null, 'Code →'); a.href = p.repo; a.target = '_blank'; a.rel = 'noopener'; links.append(a); }
     if (p.demo) { const a = el('a', null, 'Live →'); a.href = p.demo; a.target = '_blank'; a.rel = 'noopener'; links.append(a); }
     if (links.children.length) card.append(links);

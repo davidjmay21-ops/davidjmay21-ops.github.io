@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeloRiver Financial Dashboard — David May</title>
+  <meta name="description" content="Case study: a Power BI dashboard analyzing revenue and a fare change for a bike-share nonprofit.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232f6fde%22/><text x=%2250%22 y=%2268%22 font-size=%2248%22 font-family=%22system-ui%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22>DM</text></svg>">
+  <script>
+    const t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <a href="index.html" class="logo">DM<span>.</span></a>
+    <nav>
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+      <button id="theme-toggle" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </header>
+
+  <main class="case">
+    <a href="index.html#projects" class="back">← All projects</a>
+
+    <section class="case-hero">
+      <p class="eyebrow">Case study · Power BI</p>
+      <h1>VeloRiver Financial Dashboard</h1>
+      <p class="tagline">A tactical dashboard showing a bike-share nonprofit's finance director where the revenue comes from, and what a July 2025 price change did to it.</p>
+      <dl class="meta">
+        <div><dt>Client (brief)</dt><dd>Finance Director, VeloRiver Bike Share</dd></div>
+        <div><dt>Tools</dt><dd>Power BI · Power Query · DAX</dd></div>
+        <div><dt>Data</dt><dd>56,078 trips · 33 months of memberships</dd></div>
+        <div><dt>Context</dt><dd>Data Visualization final project, 2026</dd></div>
+      </dl>
+    </section>
+
+    <figure class="shot">
+      <img src="images/veloriver-dashboard.png" alt="VeloRiver Financial Dashboard in Power BI: four KPI cards, monthly revenue, casual volume year over year, e-bike share, revenue per trip by segment, revenue by quarter, and a detail table.">
+      <figcaption>The finished dashboard on one 16:9 screen with no scrolling, filtered to 2026.</figcaption>
+    </figure>
+
+    <div class="stats">
+      <div><strong>$1.63M</strong><span>total revenue analyzed</span></div>
+      <div><strong>91%</strong><span>of revenue from membership fees</span></div>
+      <div><strong>+24.8%</strong><span>revenue growth, Jan–Sep 2026 vs 2025</span></div>
+      <div><strong>9</strong><span>data-quality issues found and fixed</span></div>
+    </div>
+
+    <section>
+      <h2>The problem</h2>
+      <p>VeloRiver raised its prices on July 1, 2025. The finance director needed to know whether that helped or hurt: how revenue was trending, which riders and bike types bring in the most money, and whether casual riders were scared off by higher fares. They review the numbers monthly on a laptop, so the answer had to fit on one screen.</p>
+      <p>The dashboard answers five questions:</p>
+      <ol>
+        <li>How has total revenue (trip fares plus membership fees) changed by month and year?</li>
+        <li>Which rider and bike type combinations earn the most per trip and in total?</li>
+        <li>What happened to casual trips, price per trip and membership revenue after the fare change?</li>
+        <li>How important are e-bikes to revenue, and is that changing?</li>
+        <li>How much revenue comes from memberships compared with trip fares? <em>(my own question)</em></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What I found</h2>
+      <div class="findings">
+        <article>
+          <h3>Memberships drive the business</h3>
+          <p>Of $1,633,574 in total revenue, <strong>$1,481,325 (about 91%) came from membership fees</strong>. Trip fares made up only $152,249. Total revenue for January through September grew from $458,010 in 2025 to $571,678 in 2026.</p>
+          <p class="rec"><span>Recommendation</span>Make member retention and renewals the priority, and test any future fee change against cancellation trends.</p>
+        </article>
+        <article>
+          <h3>The fare increase worked</h3>
+          <p>In July–September 2025, casual trips were flat compared with a year earlier (2,048 vs 2,050, −0.1%), while <strong>revenue per casual trip rose 28.7%</strong>, from $5.64 to $7.26. A year later, casual trips had recovered, up 28.5%, at $7.62 per trip.</p>
+          <p class="rec"><span>Recommendation</span>Keep the new fare structure, and keep watching casual volume. There are only 15 months of data since the change.</p>
+        </article>
+        <article>
+          <h3>Membership revenue jumped with the new fee</h3>
+          <p>Membership revenue rose 19.1% from June to July 2025 ($49,495 to $58,960). For July–September it was up <strong>43.3% year over year</strong>: the fee went up 15.8%, and about 23.7% more people joined or renewed.</p>
+          <p class="rec"><span>Recommendation</span>Track cancellations monthly to make sure the growth holds.</p>
+        </article>
+        <article>
+          <h3>E-bikes matter less than they look</h3>
+          <p>E-bikes grew from <strong>52.1% to 63.3% to 72.6%</strong> of trip-fare revenue (July–September of 2024, 2025 and 2026), and casual e-bike riders pay the most per trip at $8.16. But because memberships dominate, e-bike fares are only about <strong>5.9% of total revenue</strong>.</p>
+          <p class="rec"><span>Recommendation</span>Weigh e-bike fleet and pricing decisions against that smaller scale, and look for ways to convert casual riders into members.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cleaning the data</h2>
+      <p>I profiled every table before building anything, and found nine data-quality issues. Some of the main ones:</p>
+      <table class="data">
+        <thead><tr><th>Issue</th><th>Records</th><th>What I did</th></tr></thead>
+        <tbody>
+          <tr><td>Duplicate trip rows</td><td>42</td><td>Removed, since duplicates double-count revenue</td></tr>
+          <tr><td>Seven spellings of two rider types (“Subscriber”, “MEMBER”, “casual”…)</td><td>64</td><td>Trimmed and standardized to Member and Casual</td></tr>
+          <tr><td>Negative trip durations (end before start)</td><td>18</td><td>Excluded to a rejected-rows table</td></tr>
+          <tr><td>Trips over 24 hours (up to 8,952 min)</td><td>22</td><td>Excluded as likely unreturned bikes</td></tr>
+          <tr><td>Blank fares</td><td>19</td><td>Kept as blank, not $0, so they don't drag down revenue per trip</td></tr>
+          <tr><td>Typo in new memberships (1,750 instead of 175)</td><td>1</td><td>Recalculated from revenue ÷ fee − renewals</td></tr>
+        </tbody>
+      </table>
+      <div class="funnel">
+        <div><strong>56,078</strong><span>raw trips</span></div>
+        <div><strong>−42</strong><span>duplicates</span></div>
+        <div><strong>−18</strong><span>negative durations</span></div>
+        <div><strong>−22</strong><span>over 24 hours</span></div>
+        <div class="final"><strong>55,996</strong><span>clean trips</span></div>
+      </div>
+      <p>All of the cleaning happens in Power Query as applied steps, so <strong>clicking Refresh reapplies every rule</strong> to new data. Instead of deleting bad rows, each row gets a reason code. Good rows go to the main Trips table, and excluded rows go to a Trips_Rejected table, where they can still be checked. A data-quality log counts the rows left at each stage.</p>
+    </section>
+
+    <section>
+      <h2>How it's built</h2>
+      <ul class="bullets">
+        <li><strong>Data model:</strong> a date table drives the trips table. Membership revenue is matched to months with <code>TREATAS</code>, and the annual fee is looked up from the fare schedule.</li>
+        <li><strong>DAX measures:</strong> total, usage and membership revenue, revenue per trip, e-bike share, and prior-year comparisons built with <code>SAMEPERIODLASTYEAR</code>. Every KPI card shows the same period last year, not just a bare number.</li>
+        <li><strong>Chart choices:</strong> line charts for trends, year-over-year percent change to remove seasonality, a sorted bar chart to rank segments, and a matrix with drill-down for exact figures. No pie charts, 3D or dual axes.</li>
+        <li><strong>Interactivity:</strong> year, rider type and bike type slicers, with edited interactions so the trend charts keep their multi-year view. Cross-filtering links the bar chart and the table.</li>
+        <li><strong>Honest design:</strong> axes start at zero, colors stay the same across charts (Member is always blue, Casual always teal), and every before/after comparison uses the same months a year earlier.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Limitations and next steps</h2>
+      <ul class="bullets">
+        <li>The data shows revenue, not profit, so “most revenue” doesn't necessarily mean “most profitable.”</li>
+        <li>There are no rider IDs, so retention and repeat use can't be measured directly. Rider IDs and weather data would explain more of the monthly swings.</li>
+        <li>Next, I would test the refresh against the October–November 2026 update and add a visual for cancellations.</li>
+      </ul>
+    </section>
+
+    <section class="case-end">
+      <p>This was my first in-depth project in Power BI. It confirmed that I want to work as a data analyst.</p>
+      <div class="cta">
+        <a href="index.html#projects" class="btn">← Back to projects</a>
+        <a href="index.html#contact" class="btn primary">Get in touch</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> David May</footer>
+
+  <script>
+    document.getElementById('theme-toggle').onclick = () => {
+      const root = document.documentElement;
+      const dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      localStorage.setItem('theme', root.dataset.theme);
+    };
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
