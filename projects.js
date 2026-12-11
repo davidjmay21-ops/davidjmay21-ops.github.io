@@ -23,12 +23,13 @@ const PROJECTS = [
     repo: "https://github.com/AdonisErnest/Machine_Learning_Final_Project",
     demo: "",
   },
-  // PLACEHOLDER: replace with a real project before publishing.
   {
-    title: "Project coming soon",
+    title: "Childhood Obesity Dashboard",
     description:
-      "Placeholder: a Tableau visualization or another project you're proud of.",
-    tags: ["Tableau"],
+      "Interactive R Shiny dashboard exploring 30 years of CDC data. Childhood obesity nearly doubled to 18.9%, and the gap between the lowest- and highest-income children grew from 5 to 13 points.",
+    tags: ["R", "Shiny", "Visualization"],
+    image: "images/obesity-dashboard.png",
+    page: "obesity.html",
     repo: "",
     demo: "",
   },

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Childhood Obesity Dashboard — David May</title>
+  <meta name="description" content="Case study: an interactive R Shiny dashboard exploring 30 years of CDC data on childhood obesity in the United States.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><text x=%2250%22 y=%2268%22 font-size=%2248%22 font-family=%22system-ui%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22>DM</text></svg>">
+  <script>
+    const t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <a href="index.html" class="logo">DM<span>.</span></a>
+    <nav>
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+      <button id="theme-toggle" aria-label="Toggle dark mode"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="case">
+    <a href="index.html#projects" class="back">← All projects</a>
+
+    <section class="case-hero">
+      <p class="eyebrow">Case study · R Shiny · Public health data</p>
+      <h1>Childhood Obesity in the United States, 1988–2018</h1>
+      <p class="tagline">An interactive R Shiny dashboard that explores 30 years of CDC survey data: how childhood obesity has changed, and which groups of children are most affected today.</p>
+      <dl class="meta">
+        <div><dt>Built with</dt><dd>R · Shiny · ggplot2 · dplyr</dd></div>
+        <div><dt>Data</dt><dd>CDC / NCHS, NHANES survey, 840 estimates</dd></div>
+        <div><dt>Coverage</dt><dd>Ages 2–19, 10 survey periods, 1988–2018</dd></div>
+        <div><dt>Type</dt><dd>Personal project, 2026</dd></div>
+      </dl>
+    </section>
+
+    <figure class="shot">
+      <img src="images/obesity-dashboard.png" alt="The Shiny dashboard: sidebar with age group and comparison menus, a summary sentence, a line chart of obesity rates by race and Hispanic origin from 1988 to 2018, a ranked bar chart for 2015-2018, and a table of estimates.">
+      <figcaption>The dashboard comparing children by race and Hispanic origin. Every chart, the summary sentence and the table update when you change a selection.</figcaption>
+    </figure>
+
+    <div class="stats">
+      <div><strong>18.9%</strong><span>of U.S. children had obesity in 2015–18, up from 10.0% in 1988–94</span></div>
+      <div><strong>2×</strong><span>teen obesity doubled, from 10.5% to 20.9%</span></div>
+      <div><strong>13.3 pts</strong><span>gap between the lowest- and highest-income children, up from 5.0</span></div>
+      <div><strong>26.9%</strong><span>Mexican American children, the highest group in 2015–18</span></div>
+    </div>
+
+    <section>
+      <h2>The question</h2>
+      <p>Childhood obesity is linked to diabetes, heart disease and other problems later in life. I wanted to see how much it has changed across a generation, and whether the increase has hit all children equally or some groups much harder than others.</p>
+      <p>The data is the CDC's official series from the National Health and Nutrition Examination Survey (NHANES), which measures children's height and weight directly instead of relying on self-reports. It covers 10 survey periods, broken down by age group, sex, race and Hispanic origin, and family income.</p>
+    </section>
+
+    <section>
+      <h2>What the dashboard does</h2>
+      <ul class="bullets">
+        <li><strong>Two controls:</strong> pick an age group (all children, 2–5, 6–11 or 12–19) and what to compare (sex, race and Hispanic origin, or family income).</li>
+        <li><strong>Trend chart:</strong> each group's obesity rate over 30 years, with optional 95% confidence intervals so viewers can tell real differences from noise.</li>
+        <li><strong>Ranking chart and table:</strong> the groups ranked by their most recent rate.</li>
+        <li><strong>Plain-English summary:</strong> a sentence that rewrites itself for each selection, e.g. how much the rate rose and which group is highest and lowest today.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What I found</h2>
+      <div class="findings">
+        <article>
+          <h3>Obesity nearly doubled</h3>
+          <p>The share of U.S. children with obesity rose from <strong>10.0%</strong> in 1988–1994 to <strong>18.9%</strong> in 2015–2018. Teenagers saw the biggest jump, from 10.5% to <strong>20.9%</strong>, and even preschoolers (ages 2–5) went from 7.2% to 13.7%.</p>
+        </article>
+        <article>
+          <h3>The income gap widened</h3>
+          <p>Since 1999–2002, obesity among children below the poverty line climbed from 17.6% to <strong>23.9%</strong>. For children in the highest-income families it stayed flat and even dipped, from 12.6% to <strong>10.6%</strong>. The gap between them grew from 5.0 to <strong>13.3 percentage points</strong>.</p>
+        </article>
+        <article>
+          <h3>Large differences by race and ethnicity</h3>
+          <p>In 2015–2018, obesity was <strong>26.9%</strong> among Mexican American children and 23.1% among Black children, compared with 15.1% among White and <strong>9.8%</strong> among Asian children. Both Mexican American and Black children started higher in 1988–1994, and their rates nearly doubled.</p>
+        </article>
+        <article>
+          <h3>Boys and girls rose together</h3>
+          <p>Boys (19.8%) and girls (17.9%) ended close together, and both roughly doubled since 1988–1994. Sex explains far less of the variation than income or race and ethnicity.</p>
+        </article>
+      </div>
+      <figure class="shot narrow">
+        <img src="images/obesity-income-trend.png" alt="Line chart of obesity rate by family income from 1988 to 2018: the three lower-income groups rise to between 18% and 24%, while the highest-income group stays near 11%.">
+        <figcaption>By family income: lower-income groups kept rising while the highest-income group (purple) stayed near 11%. The hollow point is an estimate the CDC flags as unreliable.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Handling the data honestly</h2>
+      <ul class="bullets">
+        <li><strong>Missing estimates:</strong> 167 rows have no estimate (mostly Asian children, who weren't reported separately until 2011–2014), so they're left off the charts instead of being filled in.</li>
+        <li><strong>Unreliable estimates:</strong> 39 estimates the CDC flags as statistically unreliable are kept, but drawn as hollow points and marked in the table.</li>
+        <li><strong>Uncertainty:</strong> 95% confidence intervals are calculated from the CDC's standard errors, so small gaps between groups aren't overstated.</li>
+        <li><strong>Overlapping periods:</strong> several survey periods overlap (e.g. 1999–2002 and 2001–2004), and the dashboard says so, so neighboring points aren't read as independent.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Limitations</h2>
+      <ul class="bullets">
+        <li>The data ends with 2015–2018, the last period in this CDC table, so it doesn't show changes since then.</li>
+        <li>The numbers show associations, not causes. For example, income and race overlap, and this table can't separate their effects.</li>
+      </ul>
+    </section>
+
+    <section class="case-end">
+      <p>Built in R with Shiny, ggplot2 and dplyr, using public CDC data.</p>
+      <div class="cta">
+        <a href="index.html#projects" class="btn">← Back to projects</a>
+        <a href="index.html#contact" class="btn primary">Get in touch</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> David May</footer>
+
+  <script>
+    document.getElementById('theme-toggle').onclick = () => {
+      const root = document.documentElement;
+      const dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      localStorage.setItem('theme', root.dataset.theme);
+    };
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
