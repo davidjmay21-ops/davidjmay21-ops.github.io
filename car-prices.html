@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Predicting Used Car Prices — David May</title>
   <meta name="description" content="Case study: a team machine learning project predicting used car prices with a random forest and a neural network.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232f6fde%22/><text x=%2250%22 y=%2268%22 font-size=%2248%22 font-family=%22system-ui%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22>DM</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><text x=%2250%22 y=%2268%22 font-size=%2248%22 font-family=%22system-ui%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22>DM</text></svg>">
   <script>
     const t = localStorage.getItem('theme');
     if (t) document.documentElement.dataset.theme = t;
@@ -70,11 +73,11 @@
           <p>Letting each split consider only the square root of the features (<code>max_features="sqrt"</code>) makes the trees more varied, so their average is more stable. <strong>This worked</strong>: validation error dropped from $9,359 to <strong>$8,564</strong>, 8.5% lower.</p>
         </article>
       </div>
-      <figure class="shot">
+      <figure class="shot narrow">
         <img src="images/car-prices-leaf-tuning.png" alt="Line chart: as min_samples_leaf rises from 1 to 20, training MAE climbs from about $4,500 to $12,700 and validation MAE climbs from about $9,400 to $12,300.">
         <figcaption>Experiment 1: larger leaves raised the validation error at every step, so I kept the default.</figcaption>
       </figure>
-      <figure class="shot">
+      <figure class="shot narrow">
         <img src="images/car-prices-feature-importance.png" alt="Bar chart of the top 15 feature importances: mileage, car age and horsepower lead, followed by miles per year, engine liters and cylinders.">
         <figcaption>What the forest relies on: mileage, car age and horsepower account for 61% of the total importance.</figcaption>
       </figure>

@@ -4,13 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>David May — Portfolio</title>
-  <meta name="description" content="Portfolio of David May, computing student at Andrews University with an interest in data analytics.">
+  <meta name="description" content="Portfolio of David May, computing student at Andrews University focused on data analytics, dashboards and machine learning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232f6fde%22/><text x=%2250%22 y=%2268%22 font-size=%2248%22 font-family=%22system-ui%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22>DM</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><text x=%2250%22 y=%2268%22 font-size=%2248%22 font-family=%22system-ui%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22>DM</text></svg>">
   <script>
     // Apply saved theme before paint to avoid a flash
     const t = localStorage.getItem('theme');
     if (t) document.documentElement.dataset.theme = t;
+    document.documentElement.classList.add('js');
   </script>
 </head>
 <body>
@@ -29,42 +33,59 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow">Hi, I'm</p>
-      <h1>David May</h1>
-      <p class="tagline">Computing student at Andrews University, turning data into clear answers.</p>
-      <div class="cta">
-        <a href="#projects" class="btn primary">See my work</a>
-        <a href="#contact" class="btn">Get in touch</a>
+      <div class="hero-text">
+        <p class="pill"><span class="dot"></span>Data Analytics · Andrews University ’27</p>
+        <h1>Hi, I'm<br><span class="grad">David May</span>.</h1>
+        <p class="tagline">I turn messy data into clear answers, with dashboards in Power BI and Tableau and analysis and machine learning in Python.</p>
+        <div class="cta">
+          <a href="#projects" class="btn primary">See my work →</a>
+          <a href="#contact" class="btn">Get in touch</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>56K+</dt><dd>records cleaned</dd></div>
+          <div><dt>$1.63M</dt><dd>revenue analyzed</dd></div>
+          <div><dt>4,009</dt><dd>listings modeled</dd></div>
+        </dl>
+      </div>
+      <div class="hero-photo">
+        <div class="photo-frame">
+          <img src="images/headshot.jpg" alt="Headshot of David May in a black suit and tie" width="640" height="738">
+        </div>
+        <div class="badge badge-1"><span>📊</span>Power BI</div>
+        <div class="badge badge-2"><span>🐍</span>Python &amp; ML</div>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section id="about">
-      <h2>About</h2>
+    <section id="about" class="reveal">
+      <p class="label"><span>01</span>About</p>
+      <h2>Finding the story in the numbers</h2>
       <div class="about-grid">
-        <div>
+        <div class="about-text">
           <p>I'm a Computing student at Andrews University, graduating in May 2027. I'm especially interested in data analytics: cleaning messy data, finding the patterns in it, and presenting what it means in a way people can act on.</p>
           <p>I analyze data in Python and Excel and build dashboards in Power BI and Tableau. My computing coursework has also given me a foundation in databases, programming, Linux and Git.</p>
         </div>
         <ul class="facts">
-          <li><span>Studying</span>Computing, Andrews University</li>
-          <li><span>Graduating</span>May 2027</li>
-          <li><span>Interests</span>Data analytics</li>
-          <li><span>Based in</span>Berrien Springs, MI</li>
+          <li><span class="ico">🎓</span><div><small>Studying</small>Computing, Andrews University</div></li>
+          <li><span class="ico">📅</span><div><small>Graduating</small>May 2027</div></li>
+          <li><span class="ico">📈</span><div><small>Focus</small>Data analytics</div></li>
+          <li><span class="ico">📍</span><div><small>Based in</small>Berrien Springs, MI</div></li>
         </ul>
       </div>
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects">
-      <h2>Projects</h2>
+    <section id="projects" class="reveal">
+      <p class="label"><span>02</span>Projects</p>
+      <h2>Selected work</h2>
       <div id="filters" class="filters" role="tablist"></div>
       <div id="project-grid" class="grid"></div>
     </section>
 
     <!-- EXPERIENCE -->
-    <section id="experience">
-      <h2>Experience</h2>
+    <section id="experience" class="reveal">
+      <p class="label"><span>03</span>Experience</p>
+      <h2>Work &amp; education</h2>
       <div class="timeline">
         <article>
           <div class="when">Aug 2025 – Present</div>
@@ -77,16 +98,14 @@
             </ul>
           </div>
         </article>
-      </div>
-
-      <h3 class="subhead">Education</h3>
-      <div class="timeline">
         <article>
           <div class="when">Graduating May 2027</div>
           <div>
             <h3>B.S. in Computing, Applied Computer Science</h3>
             <p class="org">Andrews University · Berrien Springs, MI</p>
-            <p class="courses">Data Analytics Fundamentals · Machine Learning · Database Systems · Computer Science I &amp; II · Data Structures and Algorithms · Server App Development · Mobile App Development</p>
+            <ul class="chips small">
+              <li>Data Analytics Fundamentals</li><li>Machine Learning</li><li>Database Systems</li><li>Computer Science I &amp; II</li><li>Data Structures and Algorithms</li><li>Server App Development</li><li>Mobile App Development</li>
+            </ul>
           </div>
         </article>
         <article>
@@ -94,37 +113,64 @@
           <div>
             <h3>Cybersecurity</h3>
             <p class="org">Elizabethtown Community and Technical College</p>
-            <p class="courses">Computer Hardware and Software · Computational Thinking · Writing I · Communication</p>
+            <ul class="chips small">
+              <li>Computer Hardware and Software</li><li>Computational Thinking</li><li>Writing I</li><li>Communication</li>
+            </ul>
           </div>
         </article>
       </div>
     </section>
 
     <!-- SKILLS -->
-    <section id="skills">
-      <h2>Skills</h2>
+    <section id="skills" class="reveal">
+      <p class="label"><span>04</span>Skills</p>
+      <h2>What I work with</h2>
       <div class="skills">
-        <div><h3>Data analysis</h3><p>Python · pandas · Excel</p></div>
-        <div><h3>Machine learning</h3><p>scikit-learn · Random forests · Keras</p></div>
-        <div><h3>Visualization</h3><p>Power BI · Tableau</p></div>
-        <div><h3>Tools</h3><p>Git · Linux · Bash</p></div>
-        <div><h3>Also familiar with</h3><p>Docker · Ansible · Cloud VMs</p></div>
-        <div><h3>Professional</h3><p>Communication · Teamwork · Customer service · Meeting deadlines</p></div>
+        <div class="skill">
+          <div class="skill-ico">📊</div><h3>Data analysis</h3>
+          <ul class="chips"><li>Python</li><li>pandas</li><li>Excel</li></ul>
+        </div>
+        <div class="skill">
+          <div class="skill-ico">🤖</div><h3>Machine learning</h3>
+          <ul class="chips"><li>scikit-learn</li><li>Random forests</li><li>Keras</li></ul>
+        </div>
+        <div class="skill">
+          <div class="skill-ico">📈</div><h3>Visualization</h3>
+          <ul class="chips"><li>Power BI</li><li>Power Query</li><li>DAX</li><li>Tableau</li></ul>
+        </div>
+        <div class="skill">
+          <div class="skill-ico">🛠️</div><h3>Tools</h3>
+          <ul class="chips"><li>Git</li><li>Linux</li><li>Bash</li></ul>
+        </div>
+        <div class="skill">
+          <div class="skill-ico">☁️</div><h3>Also familiar with</h3>
+          <ul class="chips"><li>Docker</li><li>Ansible</li><li>Cloud VMs</li></ul>
+        </div>
+        <div class="skill">
+          <div class="skill-ico">🤝</div><h3>Professional</h3>
+          <ul class="chips"><li>Communication</li><li>Teamwork</li><li>Customer service</li><li>Meeting deadlines</li></ul>
+        </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Want to work together or just say hi? Reach out.</p>
-      <div class="cta">
-        <a class="btn primary" href="mailto:davidjmay21@gmail.com">davidjmay21@gmail.com</a>
-        <a class="btn" href="https://github.com/davidjmay21-ops" target="_blank" rel="noopener">GitHub</a>
+    <section id="contact" class="reveal">
+      <div class="contact-card">
+        <p class="label light"><span>05</span>Contact</p>
+        <h2>Let's work together</h2>
+        <p>I'm looking for opportunities in data analytics. If you have a question, a project or a role in mind, I'd love to hear from you.</p>
+        <div class="cta">
+          <a class="btn light" href="mailto:davidjmay21@gmail.com">✉ davidjmay21@gmail.com</a>
+          <a class="btn ghost" href="https://github.com/davidjmay21-ops" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>© <span id="year"></span> David May</footer>
+  <footer>
+    <span>© <span id="year"></span> David May</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 
   <script src="projects.js"></script>
   <script src="script.js"></script>
