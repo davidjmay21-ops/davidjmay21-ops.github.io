@@ -30,7 +30,7 @@ const PROJECTS = [
     tags: ["R", "Shiny", "Visualization"],
     image: "images/obesity-dashboard.png",
     page: "obesity.html",
-    repo: "",
+    repo: "https://github.com/davidjmay21-ops/childhood-obesity-shiny",
     demo: "",
   },
 ];
